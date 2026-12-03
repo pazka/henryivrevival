@@ -11,12 +11,12 @@
   "license": "ISC",
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "7.0.2"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "openai": "^7.60.0"
+    "openai": "^7.64.0"
   }
 }
