@@ -3,7 +3,7 @@
 FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /usr/src/app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY tsconfig.json *.ts ./
 RUN npm run build
 
@@ -13,7 +13,7 @@ WORKDIR /usr/src/app
 
 # Exact dependency tree from the lockfile, without devDependencies (typescript, @types/*).
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
 
 COPY --from=build /usr/src/app/dist ./dist
 COPY public ./public
