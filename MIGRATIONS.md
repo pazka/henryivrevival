@@ -2,6 +2,16 @@
 
 Dated record of changes to how the app is built or run, with the way back.
 
+## 2026-12-08 — `npm ci --ignore-scripts` everywhere (supply chain, box Decision #17)
+
+- **Change**: both `npm ci` of the Dockerfile and the `npm ci` of `ci.yml` and `release.yml` add `--ignore-scripts`,
+  as the other Node apps of the box do (DrawTogether, instant_shit, MyMurderParty) and as TESTING.md already runs the
+  tests. No package of `package-lock.json` has an install script today (`hasInstallScript` appears nowhere), so the
+  installed tree and the image are the same; a future dependency that adds one cannot run it at build time.
+- **Unchanged**: dependencies, lockfile, application code, image layout, port, env vars, user.
+- **Box**: nothing.
+- **Rollback**: revert the merge commit on `main`.
+
 ## 2026-11-06 — hosh-deploy template app (healthz, PORT 8000 compose, release → deploy)
 
 - **Change**: `GET /healthz` (key configured, static files, writable `/tmp`; never calls OpenAI, never shows the
