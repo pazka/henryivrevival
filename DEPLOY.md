@@ -17,6 +17,9 @@ if any check fails (the workflow then goes red). Nothing from the repo runs on t
 - While the repo has no `HOSH_DEPLOY_KEY` secret the deploy job only prints a notice: a release just builds and
   pushes `:vX.Y.Z`, `:X.Y`, `:<sha>`, `:latest` as before (the legacy box pins its tag by hand).
 - Prerelease tags (`vX.Y.Z-rc.N`) push `:vX.Y.Z-rc.N` + `:<sha>` only: never `:latest`, never deployed.
+- Actions → release with a version runs from `main` only, and each version is released once: a version whose tag
+  already exists on another commit is refused before anything is built or pushed (the next fix is the next
+  version). A re-run on the tag's own commit is allowed (`scripts/release-tag-check.sh`).
 - Redeploy / roll forward / back: Actions → **deploy** → `vX.Y.Z`, `rollback` or `status`.
 - On the box (owner, or the on-box Claude without a sudo window): `sudo hosh-deploy deploy henryivrevival vX.Y.Z`,
   `sudo hosh-deploy rollback henryivrevival`, `sudo hosh-deploy status henryivrevival`. Log: `/var/log/hosh-deploy.log`.
