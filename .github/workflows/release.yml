@@ -11,7 +11,9 @@ name: release
 #                                           (opt-in; unset = tag-only releases, the job is skipped).
 #                                           Pushes :main-<shortsha>, :<full sha> and :latest. No deploy.
 #   - workflow_dispatch with "version"   -> like a tag push of that version; the tag is created on the
-#                                           dispatched commit together with the GitHub release.
+#                                           dispatched commit together with the GitHub release. From main
+#                                           only, and refused before any build or push if that tag
+#                                           already exists on another commit (scripts/release-tag-check.sh).
 #     workflow_dispatch without version  -> from a tag ref like a tag push; from a branch ref branch mode.
 #
 # Knobs (Settings -> Secrets and variables -> Actions)
@@ -100,6 +102,9 @@ jobs:
               minor="$(echo "${primary#v}" | cut -d. -f1,2)"; deploy=true
             fi
             printf '%s' "$primary" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' && release=true
+            # Never release a version twice: its tag must be new or on this very commit, checked before any
+            # build or push (pazka/hosh-management#134). Tests: test/pipeline/release-tag-check.test.mjs.
+            bash scripts/release-tag-check.sh "$primary" "$SHA"
           else
             primary="main-${SHA:0:7}"
             latest=true
